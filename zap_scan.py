@@ -46,3 +46,15 @@ for alert in alerts["alerts"]:
     print(alert["risk"], "-", alert["alert"])
 
 print("Analisis ZAP completado")
+API_KEY = os.environ["ZAP_API_KEY"].strip()
+
+def api(path, **params):
+    url = ZAP + path + "?" + urllib.parse.urlencode(params)
+
+    req = urllib.request.Request(
+        url,
+        headers={"X-ZAP-API-Key": API_KEY}
+    )
+
+    with urllib.request.urlopen(req, timeout=60) as response:
+        return json.loads(response.read())
